@@ -1,282 +1,282 @@
 function getId(id) {
-    return document.getElementById(id);
+  return document.getElementById(id);
 }
 
 // id with value
 function getInputValue(id) {
-    return parseInt(getId(id).value);
+  return parseInt(getId(id).value);
 }
 
-// id with innerText 
+// id with innerText
 function getIdInnerText(id) {
-    return parseInt(getId(id).innerText);
+  return parseInt(getId(id).innerText);
 }
 
 // toggle form fn
 function toggleForm(showId) {
-    const forms = ['add-money-form', 'cashout-form', 'transfer-money-form', 'get-bonous-form', 'pay-bill-form', 'transactions-cards'];
-    forms.forEach(formId => {
-        if (formId === showId) {
-            getId(formId).classList.toggle('hidden');
-        }
-        else {
-            getId(formId).classList.add('hidden');
-        }
-    });
+  const forms = [
+    "add-money-form",
+    "cashout-form",
+    "transfer-money-form",
+    "get-bonous-form",
+    "pay-bill-form",
+    "transactions-cards",
+  ];
+  forms.forEach((formId) => {
+    if (formId === showId) {
+      getId(formId).classList.toggle("hidden");
+    } else {
+      getId(formId).classList.add("hidden");
+    }
+  });
 }
 
 //cards toggle
 function toggleCards(showId) {
-    const cards = ['add-money', 'cashout', 'transfer', 'bonous', 'pay-bill', 'transactions'];
-    cards.forEach(cardId => {
-        if (cardId === showId) {
-            getId(cardId).classList.toggle('border-none');
-            getId(cardId).classList.toggle('bg-blue-100');
-            getId(cardId).classList.add('border', 'border-blue-500');
+  const cards = [
+    "add-money",
+    "cashout",
+    "transfer",
+    "bonous",
+    "pay-bill",
+    "transactions",
+  ];
+  cards.forEach((cardId) => {
+    if (cardId === showId) {
+      getId(cardId).classList.toggle("border-none");
+      getId(cardId).classList.toggle("bg-blue-100");
+      getId(cardId).classList.add("border", "border-blue-500");
 
-            getId(cardId).querySelector('h3').classList.toggle('text-blue-500');
-            getId(cardId).querySelector('h3').classList.toggle('font-semibold');
-        }
-        else {
-            getId(cardId).classList.add('border-none');
-            getId(cardId).classList.remove('bg-blue-100');
+      getId(cardId).querySelector("h3").classList.toggle("text-blue-500");
+      getId(cardId).querySelector("h3").classList.toggle("font-semibold");
+    } else {
+      getId(cardId).classList.add("border-none");
+      getId(cardId).classList.remove("bg-blue-100");
 
-            getId(cardId).querySelector('h3').classList.remove('text-blue-500', 'font-semibold');
-        }
-    });
+      getId(cardId)
+        .querySelector("h3")
+        .classList.remove("text-blue-500", "font-semibold");
+    }
+  });
 }
 
 //set innerText
 function setInnerText(value) {
-    const availableBalance = getId('amount');
-    availableBalance.innerText = value;
+  const availableBalance = getId("amount");
+  availableBalance.innerText = value;
 }
 
 const transactionData = [];
 
 //add money toggle
-getId('add-money').addEventListener('click', (e) => {
-    toggleForm('add-money-form');
-    toggleCards('add-money');
+getId("add-money").addEventListener("click", (e) => {
+  toggleForm("add-money-form");
+  toggleCards("add-money");
 });
 
 //add money
-const addMoneyBtn = getId('btn-add');
-addMoneyBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+const addMoneyBtn = getId("btn-add");
+addMoneyBtn.addEventListener("click", (e) => {
+  e.preventDefault();
 
-    const pin = 1234;
+  const pin = 1234;
 
-    let balanceValue = getIdInnerText('amount');
-    const bank = getId('bank');
-    const accountNumberValue = getInputValue('account-number');
-    const addAmount = getInputValue('withdraw-ammount');
-    const pinValue = getInputValue('add-pin');
+  let balanceValue = getIdInnerText("amount");
+  const bank = getId("bank");
+  const accountNumberValue = getInputValue("account-number");
+  const addAmount = getInputValue("withdraw-ammount");
+  const pinValue = getInputValue("add-pin");
 
-    if (bank.value === '') {
-        getId('invalid-selection').style.display = 'block';
-        return;
-    }
+  if (bank.value === "") {
+    getId("invalid-selection").style.display = "block";
+    return;
+  }
 
-    if (pinValue === pin && accountNumberValue.toString().length === 10) {
-        const totalBalance = balanceValue + addAmount;
-        setInnerText(totalBalance);
+  if (pinValue === pin && accountNumberValue.toString().length === 10) {
+    const totalBalance = balanceValue + addAmount;
+    setInnerText(totalBalance);
 
-        getId('add-money-form').classList.add('hidden');
+    getId("add-money-form").classList.add("hidden");
 
-        getId('add-form').reset();
+    getId("add-form").reset();
 
-        const data = {
-            name: 'Add Money',
-            time: new Date().toLocaleTimeString()
-        }
-        transactionData.push(data);
-    }
-    else {
-        getId('invalid').style.display = 'block';
-    }
+    const data = {
+      name: "Add Money",
+      time: new Date().toLocaleTimeString(),
+    };
+    transactionData.push(data);
+  } else {
+    getId("invalid").style.display = "block";
+  }
 
-    if (addAmount <= 0) {
-        alert('The amount must have to be greater than 0');
-    }
-
+  if (addAmount <= 0) {
+    alert("The amount must have to be greater than 0");
+  }
 });
 
 //cashout tooggle
-getId('cashout').addEventListener('click', (e) => {
-    toggleForm('cashout-form');
-    toggleCards('cashout');
-
+getId("cashout").addEventListener("click", (e) => {
+  toggleForm("cashout-form");
+  toggleCards("cashout");
 });
 
 //cashout
-const cashoutBtn = getId('btn-cashout');
-cashoutBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+const cashoutBtn = getId("btn-cashout");
+cashoutBtn.addEventListener("click", (e) => {
+  e.preventDefault();
 
-    const pin = 1234;
+  const pin = 1234;
 
-    const agentNumberValue = getInputValue('agent-number');
-    const amountValue = getInputValue('cashout-ammount');
-    let balanceValue = getIdInnerText('amount');
-    const pinValue = getInputValue('cashout-pin');
+  const agentNumberValue = getInputValue("agent-number");
+  const amountValue = getInputValue("cashout-ammount");
+  let balanceValue = getIdInnerText("amount");
+  const pinValue = getInputValue("cashout-pin");
 
-    if (pinValue === pin && agentNumberValue.toString().length === 10) {
-        const totalBalance = balanceValue - amountValue;
-        setInnerText(totalBalance);
+  if (pinValue === pin && agentNumberValue.toString().length === 10) {
+    const totalBalance = balanceValue - amountValue;
+    setInnerText(totalBalance);
 
-        getId('cashout-form').classList.add('hidden');
+    getId("cashout-form").classList.add("hidden");
 
-        getId('out-form').reset();
+    getId("out-form").reset();
 
-        const data = {
-            name: 'Cashout',
-            time: new Date().toLocaleTimeString()
-        }
-        transactionData.push(data);
-    }
-    else {
-        getId('cashout-invalid').style.display = 'block';
-    }
+    const data = {
+      name: "Cashout",
+      time: new Date().toLocaleTimeString(),
+    };
+    transactionData.push(data);
+  } else {
+    getId("cashout-invalid").style.display = "block";
+  }
 
-    if(amountValue > balanceValue) {
-        alert('Not Enough Coney');
-    }
-
-
+  if (amountValue > balanceValue) {
+    alert("Not Enough Coney");
+  }
 });
 
 //Transfer Money toggle
-getId('transfer').addEventListener('click', (e) => {
-    toggleForm('transfer-money-form');
-    toggleCards('transfer');
+getId("transfer").addEventListener("click", (e) => {
+  toggleForm("transfer-money-form");
+  toggleCards("transfer");
 });
 
 //transfer
-const transferBtn = getId('btn-transfer');
-transferBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+const transferBtn = getId("btn-transfer");
+transferBtn.addEventListener("click", (e) => {
+  e.preventDefault();
 
-    const pin = 1234;
-    const balanceValue = getIdInnerText('amount');
-    const userNumber = getInputValue('user-number');
-    const userAmount = getInputValue('transfer-ammount');
-    const pinNumber = getInputValue('transfer-pin');
+  const pin = 1234;
+  const balanceValue = getIdInnerText("amount");
+  const userNumber = getInputValue("user-number");
+  const userAmount = getInputValue("transfer-ammount");
+  const pinNumber = getInputValue("transfer-pin");
 
-    if (userNumber.toString().length === 10 && pinNumber === pin) {
-        const totalBalance = balanceValue - userAmount;
-        setInnerText(totalBalance);
+  if (userNumber.toString().length === 10 && pinNumber === pin) {
+    const totalBalance = balanceValue - userAmount;
+    setInnerText(totalBalance);
 
-        getId('transfer-money-form').classList.add('hidden');
-        getId('transfer-form').reset();
+    getId("transfer-money-form").classList.add("hidden");
+    getId("transfer-form").reset();
 
-        const data = {
-            name: 'Transfer Money',
-            time: new Date().toLocaleTimeString()
-        }
-        transactionData.push(data);
-    }
-    else {
-        getId('tranfer-invalid').style.display = 'block';
-    }
+    const data = {
+      name: "Transfer Money",
+      time: new Date().toLocaleTimeString(),
+    };
+    transactionData.push(data);
+  } else {
+    getId("tranfer-invalid").style.display = "block";
+  }
 
-    if(userAmount > balanceValue) {
-        alert('Not Enough Money')
-    }
-
-
+  if (userAmount > balanceValue) {
+    alert("Not Enough Money");
+  }
 });
 
 //Get Bonous toggle
-getId('bonous').addEventListener('click', (e) => {
-    toggleForm('get-bonous-form');
-    toggleCards('bonous');
+getId("bonous").addEventListener("click", (e) => {
+  toggleForm("get-bonous-form");
+  toggleCards("bonous");
 });
 
 //get Bonous
-const bonousBtn = getId('btn-bonous');
-bonousBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+const bonousBtn = getId("btn-bonous");
+bonousBtn.addEventListener("click", (e) => {
+  e.preventDefault();
 
-    const value = getId('bonous-cupon').value;
-    const balanceValue = getIdInnerText('amount');
+  const value = getId("bonous-cupon").value;
+  const balanceValue = getIdInnerText("amount");
 
-    if (value === 'SAJID7756') {
-        const totalBalance = balanceValue + 1000;
-        setInnerText(totalBalance);
+  if (value === "SAJID7756") {
+    const totalBalance = balanceValue + 1000;
+    setInnerText(totalBalance);
 
-        getId('get-bonous-form').classList.add('hidden');
-        getId('bonous-form').reset();
+    getId("get-bonous-form").classList.add("hidden");
+    getId("bonous-form").reset();
 
-        const data = {
-            name: 'Get Bonous',
-            time: new Date().toLocaleTimeString()
-        }
-        transactionData.push(data);
-    }
-    else {
-        getId('bonous-invalid').style.display = 'block';
-    }
-
-
+    const data = {
+      name: "Get Bonous",
+      time: new Date().toLocaleTimeString(),
+    };
+    transactionData.push(data);
+  } else {
+    getId("bonous-invalid").style.display = "block";
+  }
 });
 
 // Pay Bill toggle
-getId('pay-bill').addEventListener('click', (e) => {
-    toggleForm('pay-bill-form');
-    toggleCards('pay-bill');
+getId("pay-bill").addEventListener("click", (e) => {
+  toggleForm("pay-bill-form");
+  toggleCards("pay-bill");
 });
 
 //pay bill
-const payBillBtn = getId('btn-pay');
-payBillBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+const payBillBtn = getId("btn-pay");
+payBillBtn.addEventListener("click", (e) => {
+  e.preventDefault();
 
-    const balanceValue = getIdInnerText('amount');
-    const billerValue = getInputValue("biller-account-number");
-    const payAmount = getInputValue('pay-ammount');
-    const pin = getInputValue('add-pay-pin');
-    const bankSelect = getId('pay-bill-select');
+  const balanceValue = getIdInnerText("amount");
+  const billerValue = getInputValue("biller-account-number");
+  const payAmount = getInputValue("pay-ammount");
+  const pin = getInputValue("add-pay-pin");
+  const bankSelect = getId("pay-bill-select");
 
-    if (bankSelect.value === '') {
-        getId('invalid-selection-pay').style.display = 'block';
-        return;
-    }
+  if (bankSelect.value === "") {
+    getId("invalid-selection-pay").style.display = "block";
+    return;
+  }
 
-    if (billerValue === 12345 && pin === 1234) {
-        const totalBalance = balanceValue - payAmount;
-        setInnerText(totalBalance);
+  if (billerValue === 12345 && pin === 1234) {
+    const totalBalance = balanceValue - payAmount;
+    setInnerText(totalBalance);
 
-        getId('pay-bill-form').classList.add('hidden');
-        getId('pay-form').reset();
+    getId("pay-bill-form").classList.add("hidden");
+    getId("pay-form").reset();
 
-        const data = {
-            name: 'Pay Bill',
-            time: new Date().toLocaleTimeString()
-        }
-        transactionData.push(data);
-    }
-    else {
-        getId('pay-invalid').style.display = 'block';
-    }
+    const data = {
+      name: "Pay Bill",
+      time: new Date().toLocaleTimeString(),
+    };
+    transactionData.push(data);
+  } else {
+    getId("pay-invalid").style.display = "block";
+  }
 
-    if(payAmount > balanceValue) {
-        alert('Not Enough Money')
-    }
+  if (payAmount > balanceValue) {
+    alert("Not Enough Money");
+  }
 });
 
-// Transaction 
-getId('transactions').addEventListener('click', (e) => {
-    toggleForm('transactions-cards');
-    toggleCards('transactions');
+// Transaction
+getId("transactions").addEventListener("click", (e) => {
+  toggleForm("transactions-cards");
+  toggleCards("transactions");
 
-    const transactionContainer = getId('transactions-cards');
-    transactionContainer.innerText = '';
+  const transactionContainer = getId("transactions-cards");
+  transactionContainer.innerText = "";
 
-    for (const data of transactionData) {
-        const div = document.createElement('div');
-        div.innerHTML =
-            `
+  for (const data of transactionData) {
+    const div = document.createElement("div");
+    div.innerHTML = `
                         <div id="transaction-card" class="bg-white p-3 m-4 rounded-xl">
                             <div class="flex justify-between items-center">
                                 <div class="flex gap-2">
@@ -297,14 +297,13 @@ getId('transactions').addEventListener('click', (e) => {
                                 </div>
                             </div>
                         </div>
-        `
+        `;
 
-        transactionContainer.appendChild(div);
-    }
+    transactionContainer.appendChild(div);
+  }
 });
 
 //log out
-getId('log-out').addEventListener('click', () => {
-    window.location.href = './index.html';
+getId("log-out").addEventListener("click", () => {
+  window.location.href = "./index.html";
 });
-
